@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Tasks</h2>
+
+{% for task in tasks %}
+<div class="card">
+  <h3>{{ task.title }}</h3>
+  <p>{{ task.description }}</p>
+
+  <p><strong>Deadline:</strong> {{ task.deadline }}</p>
+
+  <span class="status {% if task.status == 'DONE' %}done{% else %}todo{% endif %}">
+  {{ task.status }}
+</span>
+
+
+  <br><br>
+  <a href="{% url 'update_task_status' task.id %}">Update Status</a>
+</div>
+{% empty %}
+<p>No tasks assigned.</p>
+{% endfor %}
+
+{% endblock %}

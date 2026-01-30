@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Analytics Dashboard</h2>
+
+<div style="margin-bottom:20px;">
+  <a href="/analytics/export/csv/" class="btn">Export CSV</a>
+  <a href="/analytics/export/excel/" class="btn">Export Excel</a>
+</div>
+
+<!-- KPI CARDS -->
+<div class="grid">
+  <div class="stat-card">
+    <h3>Total Tasks</h3>
+    <p>{{ total_tasks }}</p>
+  </div>
+
+  <div class="stat-card success">
+    <h3>Completed</h3>
+    <p>{{ completed_tasks }}</p>
+  </div>
+
+  <div class="stat-card warning">
+    <h3>Pending</h3>
+    <p>{{ pending_tasks }}</p>
+  </div>
+
+  <div class="stat-card danger">
+    <h3>Overdue</h3>
+    <p>{{ overdue_tasks }}</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Completion</h3>
+    <p>{{ completion_percent }}%</p>
+  </div>
+</div>
+
+<hr>
+
+<!-- CHARTS -->
+<div class="grid">
+  <div class="card">
+    <h3>Tasks by Status</h3>
+    <canvas id="statusChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Tasks by Project</h3>
+    <canvas id="projectChart"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const statusData = JSON.parse('{{ status_chart|safe }}');
+  const projectData = JSON.parse('{{ project_chart|safe }}');
+
+  new Chart(document.getElementById('statusChart'), {
+    type: 'pie',
+    data: {
+      labels: statusData.map(s => s.status),
+      datasets: [{
+        data: statusData.map(s => s.count)
+      }]
+    }
+  });
+
+  new Chart(document.getElementById('projectChart'), {
+    type: 'bar',
+    data: {
+      labels: projectData.map(p => p.project__name),
+      datasets: [{
+        data: projectData.map(p => p.count)
+      }]
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Update Task Status</h2>
+
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+
+    <label for="status"><strong>Task Status</strong></label>
+    <br><br>
+
+    <select name="status" id="status" style="
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    ">
+      <option value="TODO" {% if task.status == "TODO" %}selected{% endif %}>
+        To Do
+      </option>
+      <option value="IN_PROGRESS" {% if task.status == "IN_PROGRESS" %}selected{% endif %}>
+        In Progress
+      </option>
+      <option value="DONE" {% if task.status == "DONE" %}selected{% endif %}>
+        Done
+      </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" style="
+      background: #2c3e50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    ">
+      Update Status
+    </button>
+  </form>
+</div>
+{% endblock %}
